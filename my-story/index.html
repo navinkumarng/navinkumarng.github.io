@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>My Story — Navin Kumar</title>
 <meta name="description" content="How Navin Kumar went from mechanical engineering to data analysis, software and an MSc in Computer Science & AI, and where he's headed next.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -139,14 +140,41 @@ strong{font-weight:600;color:var(--text)}
   .cta-row .btn{flex:1 1 100%}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
+/* ── Motion (minimal) ─────────────────────────────────────── */
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.chapters-line{position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;pointer-events:none}
+.chapter::before{transition:background-color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.chapter.reached::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.45}80%,100%{transform:scale(2.2);opacity:0}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s var(--ease-out) both;animation-delay:var(--d,0ms)}
+.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+.status-dot{position:relative}
+.status-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:currentColor;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+.nav a:not(.btn){position:relative}
+.nav a:not(.btn)::after{content:'';position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
+.nav a.active::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.btn i,.text-link i{transition:transform .2s var(--ease-out)}
+.btn:hover .fa-download{transform:translateY(2px)}
+.text-link:hover .fa-arrow-up-right-from-square{transform:translate(2px,-2px)}
+@media (max-width:960px){
+  .nav a:not(.btn)::after{display:none}
+  .nav.open{animation:menuIn .22s var(--ease-out)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-reveal]{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<div class="read-progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -174,19 +202,20 @@ strong{font-weight:600;color:var(--text)}
 
 <section class="story-hero" aria-labelledby="story-title">
   <div class="narrow">
-    <a href="../" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
-    <p class="eyebrow">My story</p>
-    <h1 id="story-title">From mechanical engineering to data and AI</h1>
-    <p class="lede">I trained as a mechanical engineer in Chennai, spent two years as a Market Analyst at Würth, and moved to Nottingham for an MSc in Computer Science &amp; AI. Today I build practical data tools in Python and SQL, and I’m looking for a data engineering role in the UK.</p>
+    <a href="../" class="back-link rise" style="--d:0ms"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+    <p class="eyebrow rise" style="--d:80ms">My story</p>
+    <h1 id="story-title" class="rise" style="--d:160ms">From mechanical engineering to data and AI</h1>
+    <p class="lede rise" style="--d:240ms">I trained as a mechanical engineer in Chennai, spent two years as a Market Analyst at Würth, and moved to Nottingham for an MSc in Computer Science &amp; AI. Today I build practical data tools in Python and SQL, and I’m looking for a data engineering role in the UK.</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="journey-title">
   <div class="narrow">
-    <h2 class="section-title" id="journey-title">The journey so far</h2>
+    <h2 data-reveal class="section-title" id="journey-title">The journey so far</h2>
     <div class="chapters">
+      <span class="chapters-line" aria-hidden="true"></span>
 
-      <article class="chapter">
+      <article data-reveal class="chapter">
         <p class="chapter-era">2019 – 2023</p>
         <h3>An engineer’s foundation</h3>
         <p class="chapter-org">BEng Mechanical Engineering · Saveetha School of Engineering, Chennai</p>
@@ -194,7 +223,7 @@ strong{font-weight:600;color:var(--text)}
         <p>The modules that stayed with me most were Engineering Mathematics, Statistics and Operations Research. They turned out to be the best possible preparation for working with data. I graduated with a <strong>First Class</strong> degree in 2023.</p>
       </article>
 
-      <article class="chapter">
+      <article data-reveal class="chapter">
         <p class="chapter-era">2023 – 2025</p>
         <h3>Learning data in the real world</h3>
         <p class="chapter-org">Market Analyst · Würth, Chennai</p>
@@ -203,14 +232,14 @@ strong{font-weight:600;color:var(--text)}
         <p class="pull-quote">A report is only as good as the data behind it, and the right fix is usually upstream.</p>
         <p>I also built Power BI dashboards that gave 15+ managers self-serve visibility of 10+ KPIs across sales, inventory and customer accounts, and automated weekly reporting that cut manual data requests by 30%. Each month I presented the findings to senior stakeholders, and they fed into pricing, inventory and customer-targeting decisions.</p>
         <div class="chapter-stats" role="list" aria-label="Results at Würth">
-          <div class="chapter-stat" role="listitem"><b>92% → 99%</b><span>report accuracy</span></div>
-          <div class="chapter-stat" role="listitem"><b>500K+</b><span>rows analysed in SQL</span></div>
-          <div class="chapter-stat" role="listitem"><b>15+</b><span>managers on my dashboards</span></div>
-          <div class="chapter-stat" role="listitem"><b>30%</b><span>fewer manual data requests</span></div>
+          <div class="chapter-stat" role="listitem"><b data-from="92" data-count="99" data-prefix="92% → " data-suffix="%">92% → 99%</b><span>report accuracy</span></div>
+          <div class="chapter-stat" role="listitem"><b data-count="500" data-suffix="K+">500K+</b><span>rows analysed in SQL</span></div>
+          <div class="chapter-stat" role="listitem"><b data-count="15" data-suffix="+">15+</b><span>managers on my dashboards</span></div>
+          <div class="chapter-stat" role="listitem"><b data-count="30" data-suffix="%">30%</b><span>fewer manual data requests</span></div>
         </div>
       </article>
 
-      <article class="chapter">
+      <article data-reveal class="chapter">
         <p class="chapter-era">Building, not just analysing</p>
         <h3>From reports to pipelines</h3>
         <p class="chapter-org">Freelance · E-commerce data pipeline</p>
@@ -218,7 +247,7 @@ strong{font-weight:600;color:var(--text)}
         <p>It cut manual effort by 30% and saved more than five hours of admin every week. More importantly, it showed me how much I enjoy owning something end to end, from the business problem to a working, maintained solution.</p>
       </article>
 
-      <article class="chapter">
+      <article data-reveal class="chapter">
         <p class="chapter-era">2025 – 2026</p>
         <h3>Going deeper with an MSc</h3>
         <p class="chapter-org">MSc Computer Science &amp; Artificial Intelligence · University of Nottingham</p>
@@ -228,12 +257,12 @@ strong{font-weight:600;color:var(--text)}
         <p>Outside lectures I worked as a Student Ambassador and Events Assistant: coordinating sports events of 100+ attendees across 4+ sub-teams, presenting courses at open days, and welcoming new and international students as a Campus Connect Ambassador.</p>
         <div class="chapter-stats" role="list" aria-label="MSc results">
           <div class="chapter-stat" role="listitem"><b>Merit</b><span>MSc CS &amp; AI</span></div>
-          <div class="chapter-stat" role="listitem"><b>76</b><span>dissertation (Distinction)</span></div>
-          <div class="chapter-stat" role="listitem"><b>78</b><span>F1 project, reference paper</span></div>
+          <div class="chapter-stat" role="listitem"><b data-count="76">76</b><span>dissertation (Distinction)</span></div>
+          <div class="chapter-stat" role="listitem"><b data-count="78">78</b><span>F1 project, reference paper</span></div>
         </div>
       </article>
 
-      <article class="chapter">
+      <article data-reveal class="chapter">
         <p class="chapter-era">Today</p>
         <h3>Where I am now</h3>
         <p>I run a live internal booking platform for a manufacturer that replaced manual dispatch and approvals tracking. I designed its PostgreSQL data model, run it on AWS (RDS and S3), and handle requests and fixes from the people who use it every day. I’m now adding QR-based tracking that follows items through each stage of production on the shop floor.</p>
@@ -247,24 +276,24 @@ strong{font-weight:600;color:var(--text)}
 
 <section class="section section-alt" aria-labelledby="values-title">
   <div class="narrow">
-    <h2 class="section-title" id="values-title">What drives me</h2>
+    <h2 data-reveal class="section-title" id="values-title">What drives me</h2>
     <div class="values">
-      <div class="value">
+      <div data-reveal class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
         <h3>Fix it at the source</h3>
         <p>At Würth the biggest gain came from tracing bad data back to where it started, not patching the report. I look for the root cause first.</p>
       </div>
-      <div class="value">
+      <div data-reveal class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></span>
         <h3>Own it end to end</h3>
         <p>I like being responsible for the whole thing: understanding what the business needs, building it, shipping it, and keeping it running for the people who rely on it.</p>
       </div>
-      <div class="value">
+      <div data-reveal class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
         <h3>Make it clear</h3>
         <p>Data only helps if people can act on it. Whether it’s senior stakeholders or prospective students at an open day, I explain technical work in plain language.</p>
       </div>
-      <div class="value">
+      <div data-reveal class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-industry"></i></span>
         <h3>Software for real operations</h3>
         <p>From CNC machines in my engineering degree to a shop-floor tracker today, I’m drawn to software that improves how real work gets done.</p>
@@ -275,13 +304,13 @@ strong{font-weight:600;color:var(--text)}
 
 <section class="section" aria-labelledby="next-title">
   <div class="narrow">
-    <h2 class="section-title" id="next-title">Where I’m headed</h2>
-    <div class="next">
+    <h2 data-reveal class="section-title" id="next-title">Where I’m headed</h2>
+    <div data-reveal class="next">
       <p>Next, I want to work hands-on as a <strong>data engineer</strong>: building pipelines in Python and SQL that move data reliably between systems, and AI/LLM applications that turn unstructured text into structured, validated output, the same idea at the heart of my dissertation.</p>
       <p>I’d most like to do that in a small, fast-moving team, where I can own work from the business problem through to a maintained solution and keep learning from experienced engineers.</p>
       <p>What ties it all together is simple: I want to build data tools that people trust and use every day.</p>
     </div>
-    <div class="cta-row">
+    <div data-reveal class="cta-row">
       <a href="../Navin-Kumar-CV.pdf" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
       <a href="../#projects" class="btn btn-secondary">See my projects</a>
       <a href="../#contact" class="btn btn-secondary">Get in touch</a>
@@ -318,6 +347,61 @@ strong{font-weight:600;color:var(--text)}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);toggle.focus()}
   });
+
+  /* Motion: reveal on scroll, count-up numbers */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canIO='IntersectionObserver' in window;
+  function settle(el){el.removeAttribute('data-reveal');el.classList.remove('in');el.style.removeProperty('--d')}
+  var reveals=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(canIO&&!reduce){
+    var rio=new IntersectionObserver(function(entries){
+      var shown=entries.filter(function(e){return e.isIntersecting}).map(function(e){return e.target});
+      shown.sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return (ra.top-rb.top)||(ra.left-rb.left)});
+      shown.forEach(function(el,i){
+        var d=Math.min(i*70,350);
+        el.style.setProperty('--d',d+'ms');
+        el.classList.add('in');
+        rio.unobserve(el);
+        setTimeout(function(){settle(el)},d+800);
+      });
+    },{threshold:0,rootMargin:'0px 0px -8% 0px'});
+    window.addEventListener('beforeprint',function(){[].slice.call(document.querySelectorAll('[data-reveal]')).forEach(settle)});
+    reveals.forEach(function(el){rio.observe(el)});
+  }else{reveals.forEach(settle)}
+
+  function countUp(el){
+    var to=+el.dataset.count,from=+(el.dataset.from||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',start=null,dur=1400;
+    function frame(t){
+      if(start===null)start=t;
+      var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(from+(to-from)*e)+suf;
+      if(p<1)requestAnimationFrame(frame);
+    }
+    el.textContent=pre+from+suf;
+    setTimeout(function(){requestAnimationFrame(frame)},+(el.dataset.delay||0));
+  }
+  if(canIO&&!reduce){
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}});
+    },{threshold:.6});
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){cio.observe(el)});
+  }
+
+  /* Reading progress and timeline line */
+  var bar=document.querySelector('.read-progress'),line=document.querySelector('.chapters-line'),
+      track=document.querySelector('.chapters'),chapters=[].slice.call(document.querySelectorAll('.chapter')),ticking=false;
+  function paint(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(window.scrollY/max,1):0)+')';
+    var r=track.getBoundingClientRect(),mark=window.innerHeight*.55;
+    line.style.transform='scaleY('+Math.max(0,Math.min(1,(mark-r.top)/r.height))+')';
+    chapters.forEach(function(c){c.classList.toggle('reached',c.getBoundingClientRect().top+12<mark)});
+  }
+  function onMove(){if(!ticking){ticking=true;requestAnimationFrame(paint)}}
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  paint();
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>

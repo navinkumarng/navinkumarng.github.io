@@ -10,6 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://navinkumarng.github.io/my-story/">
 <meta property="og:title" content="My Story — Navin Kumar">
+<meta property="og:description" content="From mechanical engineering in Chennai to data analysis at Würth and an MSc in Computer Science & AI at Nottingham.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4f91'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ENK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,8 +96,12 @@ strong{font-weight:600;color:var(--text)}
 .chapter p{font-size:17px;color:var(--text-2);margin-bottom:14px}
 .chapter p:last-child{margin-bottom:0}
 
-/* Draft prompts: delete the "placeholder" class once you write the real text */
-.placeholder{border-left:3px dashed var(--border-strong);padding-left:16px;font-style:italic;color:var(--text-3)!important}
+.chapter-org{font-size:15px;color:var(--text-3);margin:-8px 0 14px}
+.chapter-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.chapter-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.chapter-stat b{display:block;font-size:18px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3}
+.chapter-stat span{font-size:13px;color:var(--text-3);line-height:1.35;display:block}
+.pull-quote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:20px 0;font-size:18px;font-weight:500;color:var(--text);line-height:1.55}
 
 /* ── Values ────────────────────────────────────────────────── */
 .values{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -172,8 +177,7 @@ strong{font-weight:600;color:var(--text)}
     <a href="../" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
     <p class="eyebrow">My story</p>
     <h1 id="story-title">From mechanical engineering to data and AI</h1>
-    <!-- ONE-LINE HOOK: who you are in five seconds. Replace this paragraph. -->
-    <p class="lede placeholder">[One or two sentences that sum up your arc: where you started, what you do now, and where you’re headed. For example: “I trained as a mechanical engineer, found my way into data at Würth, and now build analytics and software that help teams make better decisions.”]</p>
+    <p class="lede">I trained as a mechanical engineer in Chennai, spent two years as a Market Analyst at Würth, and moved to Nottingham for an MSc in Computer Science &amp; AI. Today I build practical data tools in Python and SQL, and I’m looking for a data engineering role in the UK.</p>
   </div>
 </section>
 
@@ -183,35 +187,58 @@ strong{font-weight:600;color:var(--text)}
     <div class="chapters">
 
       <article class="chapter">
-        <p class="chapter-era">Early years</p>
-        <h3>The beginning</h3>
-        <p class="placeholder">[Where you grew up and went to school. What first got you curious: a subject, a teacher, a computer at home, a problem you wanted to solve. Keep it human; this is the “why” behind everything else.]</p>
-        <p class="placeholder">[A moment from school that pointed you toward engineering, maths or computers.]</p>
-      </article>
-
-      <article class="chapter">
-        <p class="chapter-era">2019 – 2023 · Saveetha School of Engineering</p>
+        <p class="chapter-era">2019 – 2023</p>
         <h3>An engineer’s foundation</h3>
-        <p class="placeholder">[Why you chose Mechanical Engineering, and what you took from it. You graduated with First Class; mention the subjects that stuck (Engineering Mathematics, Statistics, Operations Research) and what first pulled you toward data.]</p>
+        <p class="chapter-org">BEng Mechanical Engineering · Saveetha School of Engineering, Chennai</p>
+        <p>My first degree was in mechanical engineering. It gave me hands-on time with CNC and lathe equipment, and coursework in C, C++ and microcontrollers, which was where I first saw how software and engineering come together in physical systems.</p>
+        <p>The modules that stayed with me most were Engineering Mathematics, Statistics and Operations Research. They turned out to be the best possible preparation for working with data. I graduated with a <strong>First Class</strong> degree in 2023.</p>
       </article>
 
       <article class="chapter">
-        <p class="chapter-era">2023 – 2025 · Würth, Chennai</p>
-        <h3>Learning in the real world</h3>
-        <p class="placeholder">[Your two years as a Market Analyst: what a typical week looked like, who relied on your work, and what you learned about data, stakeholders and real business problems.]</p>
-        <p class="placeholder">[One result told as a story rather than a bullet point, for example tracing bad data back to its source and taking report accuracy from 92% to 99%.]</p>
+        <p class="chapter-era">2023 – 2025</p>
+        <h3>Learning data in the real world</h3>
+        <p class="chapter-org">Market Analyst · Würth, Chennai</p>
+        <p>After graduating I joined Würth as a Market Analyst. My job was to turn large volumes of transactional data into insight the business could act on. I analysed datasets of more than 500,000 rows in SQL for monthly business reviews and made that reporting 20% more efficient.</p>
+        <p>The lesson that shaped me most came from a data quality problem. Our reports drew on several source systems that didn’t always agree, so the numbers managers saw weren’t always right. Instead of patching the reports, I traced the inconsistencies back to the source systems and fixed them at the root. Report accuracy went from 92% to 99%.</p>
+        <p class="pull-quote">A report is only as good as the data behind it, and the right fix is usually upstream.</p>
+        <p>I also built Power BI dashboards that gave 15+ managers self-serve visibility of 10+ KPIs across sales, inventory and customer accounts, and automated weekly reporting that cut manual data requests by 30%. Each month I presented the findings to senior stakeholders, and they fed into pricing, inventory and customer-targeting decisions.</p>
+        <div class="chapter-stats" role="list" aria-label="Results at Würth">
+          <div class="chapter-stat" role="listitem"><b>92% → 99%</b><span>report accuracy</span></div>
+          <div class="chapter-stat" role="listitem"><b>500K+</b><span>rows analysed in SQL</span></div>
+          <div class="chapter-stat" role="listitem"><b>15+</b><span>managers on my dashboards</span></div>
+          <div class="chapter-stat" role="listitem"><b>30%</b><span>fewer manual data requests</span></div>
+        </div>
       </article>
 
       <article class="chapter">
-        <p class="chapter-era">2025 – 2026 · University of Nottingham</p>
+        <p class="chapter-era">Building, not just analysing</p>
+        <h3>From reports to pipelines</h3>
+        <p class="chapter-org">Freelance · E-commerce data pipeline</p>
+        <p>Alongside analysis, I started building the systems that move data. As a freelancer I built an automated order and inventory sync between Shopify, a PostgreSQL database on AWS RDS and third-party tools, connecting the systems through REST APIs and shipping changes through a CI/CD pipeline.</p>
+        <p>It cut manual effort by 30% and saved more than five hours of admin every week. More importantly, it showed me how much I enjoy owning something end to end, from the business problem to a working, maintained solution.</p>
+      </article>
+
+      <article class="chapter">
+        <p class="chapter-era">2025 – 2026</p>
         <h3>Going deeper with an MSc</h3>
-        <p class="placeholder">[Why you came to the UK for an MSc in Computer Science &amp; AI, and what it added. You finished with a Merit and a Distinction-graded dissertation (nlcnc); say what you’re proudest of and what you learned along the way.]</p>
+        <p class="chapter-org">MSc Computer Science &amp; Artificial Intelligence · University of Nottingham</p>
+        <p>In 2025 I moved to Nottingham for an MSc in Computer Science &amp; AI, covering machine learning, data science, NLP and software development. I finished with a <strong>Merit</strong>, with Distinction-level marks in my dissertation, Data Science with Machine Learning, and Research Methods.</p>
+        <p>My dissertation brought my two worlds together. <strong>nlcnc</strong> is an end-to-end app that turns plain-English machining instructions into CNC code, with a validation step that checks every output before it’s used. Having worked with CNC machines during my engineering degree, I knew why that check mattered. I designed the whole flow, from text input through parsing, generation and verification, and tested it against real machining scenarios.</p>
+        <p>In Data Science with Machine Learning I predicted Formula 1 retirements from ten seasons of race data, covering cleaning, feature engineering, model comparison and evaluation. It earned 78 and was chosen by the lecturer as a reference paper for future students.</p>
+        <p>Outside lectures I worked as a Student Ambassador and Events Assistant: coordinating sports events of 100+ attendees across 4+ sub-teams, presenting courses at open days, and welcoming new and international students as a Campus Connect Ambassador.</p>
+        <div class="chapter-stats" role="list" aria-label="MSc results">
+          <div class="chapter-stat" role="listitem"><b>Merit</b><span>MSc CS &amp; AI</span></div>
+          <div class="chapter-stat" role="listitem"><b>76</b><span>dissertation (Distinction)</span></div>
+          <div class="chapter-stat" role="listitem"><b>78</b><span>F1 project, reference paper</span></div>
+        </div>
       </article>
 
       <article class="chapter">
         <p class="chapter-era">Today</p>
         <h3>Where I am now</h3>
-        <p class="placeholder">[What you’re doing now: the live booking and approvals platform you run, your roles in Nottingham, and what you’re learning next.]</p>
+        <p>I run a live internal booking platform for a manufacturer that replaced manual dispatch and approvals tracking. I designed its PostgreSQL data model, run it on AWS (RDS and S3), and handle requests and fixes from the people who use it every day. I’m now adding QR-based tracking that follows items through each stage of production on the shop floor.</p>
+        <p>Alongside that I work as a Student Engagement Associate with the University of Nottingham’s Educational Development team, where I helped produce a learner journey map and reflection resources with staff and associates from five faculties. I also lead the night team as a Conference &amp; Banqueting Assistant at EMCC.</p>
+        <p>I’m available immediately and eligible to work in the UK.</p>
       </article>
 
     </div>
@@ -223,24 +250,24 @@ strong{font-weight:600;color:var(--text)}
     <h2 class="section-title" id="values-title">What drives me</h2>
     <div class="values">
       <div class="value">
-        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
-        <h3 class="placeholder">[Value 1]</h3>
-        <p class="placeholder">[For example: turning messy data into clear decisions. One line on why it matters to you.]</p>
+        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <h3>Fix it at the source</h3>
+        <p>At Würth the biggest gain came from tracing bad data back to where it started, not patching the report. I look for the root cause first.</p>
       </div>
       <div class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-        <h3 class="placeholder">[Value 2]</h3>
-        <p class="placeholder">[For example: building things end to end, from database to interface.]</p>
+        <h3>Own it end to end</h3>
+        <p>I like being responsible for the whole thing: understanding what the business needs, building it, shipping it, and keeping it running for the people who rely on it.</p>
       </div>
       <div class="value">
         <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
-        <h3 class="placeholder">[Value 3]</h3>
-        <p class="placeholder">[For example: explaining technical work so non-technical people can act on it.]</p>
+        <h3>Make it clear</h3>
+        <p>Data only helps if people can act on it. Whether it’s senior stakeholders or prospective students at an open day, I explain technical work in plain language.</p>
       </div>
       <div class="value">
-        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
-        <h3 class="placeholder">[Value 4]</h3>
-        <p class="placeholder">[For example: always learning the next tool and the next idea.]</p>
+        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-industry"></i></span>
+        <h3>Software for real operations</h3>
+        <p>From CNC machines in my engineering degree to a shop-floor tracker today, I’m drawn to software that improves how real work gets done.</p>
       </div>
     </div>
   </div>
@@ -250,9 +277,9 @@ strong{font-weight:600;color:var(--text)}
   <div class="narrow">
     <h2 class="section-title" id="next-title">Where I’m headed</h2>
     <div class="next">
-      <p class="placeholder">[The kind of role you’re aiming for (data analyst, BI, Python or full-stack development, AI and ML) and why. Be specific about direction, even if the exact title is flexible.]</p>
-      <p class="placeholder">[The problems, technologies or industries you want to work on next. This is where recruiters see your motivation.]</p>
-      <p class="placeholder">[A short line on the impact you want to have.]</p>
+      <p>Next, I want to work hands-on as a <strong>data engineer</strong>: building pipelines in Python and SQL that move data reliably between systems, and AI/LLM applications that turn unstructured text into structured, validated output, the same idea at the heart of my dissertation.</p>
+      <p>I’d most like to do that in a small, fast-moving team, where I can own work from the business problem through to a maintained solution and keep learning from experienced engineers.</p>
+      <p>What ties it all together is simple: I want to build data tools that people trust and use every day.</p>
     </div>
     <div class="cta-row">
       <a href="../Navin-Kumar-CV.pdf" class="btn btn-primary" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
